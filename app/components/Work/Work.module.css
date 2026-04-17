@@ -1,0 +1,47 @@
+.curvedSwiper {
+  --curve-height: 130px;
+  position: relative;
+}
+
+.curvedSwiper::before,
+.curvedSwiper::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: var(--curve-height);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.curvedSwiper::before {
+  top: calc(-0.7 * var(--curve-height));
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    black 75%
+  );
+}
+
+.curvedSwiper::after {
+  bottom: calc(-0.7 * var(--curve-height));
+  background: radial-gradient(
+    ellipse at center,
+    black 30%,
+    transparent 75%
+  );
+}
+
+/* Swiper internals (safe via :global) */
+.curvedSwiper :global(.swiper-wrapper) {
+  align-items: flex-end;
+}
+
+.curvedSwiper :global(.swiper-slide) {
+  transform: translateY(40px);
+  transition: transform 0.6s ease;
+}
+
+.curvedSwiper :global(.swiper-slide:nth-child(3n)) {
+  transform: translateY(-22px);
+}
